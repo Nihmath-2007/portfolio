@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title> Portfolio</title>
+  <title>Mohamed Nihmathullah S — Data Analyst &amp; ML Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap"
@@ -659,9 +659,17 @@
 
     .sk {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 18px;
       margin-top: 40px
+    }
+
+    .sk .card {
+      grid-column: span 2
+    }
+
+    .sk .card:nth-child(n+4) {
+      grid-column: span 3
     }
 
     /* PROJECTS */
@@ -745,7 +753,10 @@
     }
 
     .pc-act {
-      margin-top: 20px
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
     }
 
     .pc-live {
@@ -1201,6 +1212,11 @@
         grid-template-columns: 1fr
       }
 
+      .sk .card,
+      .sk .card:nth-child(n+4) {
+        grid-column: span 1
+      }
+
       .card {
         padding: 20px
       }
@@ -1362,12 +1378,13 @@
   </nav>
 
   <section id="home">
-    <div class="dot"><b></b>Open to Data Analyst internships</div>
+    <div class="dot"><b></b>Open to Data Analyst / Machine Learning internships</div>
     <h1><span><i>Mohamed</i></span><span><i>Nihmathullah</i></span></h1>
     <p class="role">I turn raw data into <b id="type"></b></p>
-    <p class="hp">B.Tech IT student (Class of 2028) building end-to-end analytics pipelines with SQL, Python and Power
-      BI — from messy tables to decisions people can act on.</p>
-    <div class="cta"><a href="Resume_nihmath.pdf" target="_blank" rel="noopener" class="b f">View Resume ↗</a><a
+    <p class="hp">B.Tech Information Technology student (Class of 2028) combining data analytics, machine learning and AI
+      to turn raw data into business decisions — from data cleaning and model building to SQL pipelines, Power BI
+      dashboards and deployment.</p>
+    <div class="cta"><a href="Nihmath_Resume.pdf" target="_blank" rel="noopener" class="b f">View Resume ↗</a><a
         href="#contact" class="b">Let's Talk</a></div>
     <div class="stats">
       <div><strong data-n="99" data-s="%">0</strong><small>fewer data inconsistencies</small></div>
@@ -1385,12 +1402,13 @@
     <h2 class="rv">Data, with a point of view.</h2>
     <div class="g2">
       <div class="about rv">
-        <p>I'm an Information Technology student at Mohamed Sathak Engineering College, Kilakarai, with hands-on
-          experience across SQL, Python and Power BI.</p>
-        <p>My work focuses on systematic data cleaning, ETL and validation — then translating the findings into
-          dashboards that non-technical stakeholders can use. I'm looking for a Data Analyst internship where I can
-          apply data visualization and business intelligence to real business problems.</p>
-        <p>Languages: English, Tamil.</p>
+        <p>I'm a B.Tech Information Technology student at Mohamed Sathak Engineering College, Kilakarai (Class of 2028,
+          CGPA 8.24), combining data analytics, machine learning, and AI to turn raw data into business decisions.</p>
+        <p>I built an AI assistant that automatically uncovers hidden patterns and relationships in data, generates
+          visualizations, and recommends business solutions — alongside end-to-end SQL, Python, and Power BI pipelines
+          that cut data inconsistencies by 99%.</p>
+        <p>Confident working across the full flow: data cleaning, analysis, model building, dashboards, and deployment.
+          Seeking a Data Analyst / Machine Learning internship. Languages: English, Tamil.</p>
       </div>
       <div class="card rv">
         <h3>Education</h3>
@@ -1403,21 +1421,32 @@
     </div>
     <div class="sk">
       <div class="card rv">
-        <h3>Programming &amp; Databases</h3>
+        <h3>Data Analytics</h3>
         <div class="chips">
-          <span>Python</span><span>Pandas</span><span>NumPy</span><span>SQL</span><span>MySQL</span><span>Data
-            Cleaning</span><span>ETL</span></div>
+          <span>Python</span><span>Pandas</span><span>NumPy</span><span>SQL</span><span>MySQL</span><span>Joins</span><span>Window
+            Functions</span><span>Data Cleaning</span><span>ETL</span><span>EDA</span><span>Statistical Analysis</span>
+        </div>
+      </div>
+      <div class="card rv">
+        <h3>Machine Learning</h3>
+        <div class="chips"><span>scikit-learn</span><span>Linear &amp; Logistic Regression</span><span>Decision
+            Tree</span><span>Random Forest</span><span>KNN</span><span>K-Means</span><span>Feature
+            Engineering</span><span>Model Evaluation</span></div>
+      </div>
+      <div class="card rv">
+        <h3>AI &amp; Automation</h3>
+        <div class="chips"><span>AI-Assisted Analytics</span><span>Automated Insights</span><span>Automated
+            Visualization</span><span>Prompt Engineering</span></div>
       </div>
       <div class="card rv">
         <h3>BI &amp; Visualization</h3>
         <div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Data
             Modeling</span><span>Tableau</span><span>Excel</span><span>Pivot Tables</span><span>VLOOKUP</span><span>KPI
-            Dashboards</span></div>
+            Dashboards</span><span>Data Storytelling</span></div>
       </div>
       <div class="card rv">
-        <h3>Analytical &amp; Tools</h3>
-        <div class="chips"><span>EDA</span><span>Statistical Analysis</span><span>Data Storytelling</span><span>Data
-            Modeling</span><span>Git / GitHub</span></div>
+        <h3>Tools &amp; Web</h3>
+        <div class="chips"><span>Git / GitHub</span><span>Flask</span><span>HTML / CSS</span></div>
       </div>
     </div>
   </section>
@@ -1435,18 +1464,10 @@
       <div class="card rv"><small>Jul 2026 · Remote — Virtual Job Simulation</small>
         <h3>Data Analytics &amp; Forensic Technology — Deloitte Australia (Forage)</h3>
         <ul>
-          <li>Built an interactive Tableau dashboard to visualize a client's telemetry dataset across a 2-task
-            simulation.</li>
-          <li>Classified payroll data by adding 1 new classification column across the full Excel dataset, verified for
-            accuracy, to support the audit team's pay-equity analysis.</li>
-        </ul>
-      </div>
-      <div class="card rv"><small>Jul 2026 · Remote — Virtual Job Simulation</small>
-        <h3>Data Visualization: Empowering Business with Effective Insights — Forage</h3>
-        <ul>
-          <li>Drafted a targeted question set for 2 senior executives (CEO and CMO) ahead of a stakeholder meeting.</li>
-          <li>Presented leadership-ready visuals across a 3-task simulation using Tableau and Power BI, confirmed
-            against CEO and CMO requirements.</li>
+          <li>Built an interactive Tableau dashboard to visualize a client's telemetry dataset, improving clarity of
+            insights for stakeholders.</li>
+          <li>Classified payroll data in the client's full Excel dataset, verified for accuracy, to support the audit
+            team's pay-equity analysis.</li>
         </ul>
       </div>
     </div>
@@ -1461,8 +1482,8 @@
       </div>
       <div class="card rv">
         <h3>Toolbox</h3>
-        <div class="chips"><span>SQL</span><span>Python</span><span>Power
-            BI</span><span>Tableau</span><span>Excel</span><span>Git</span></div>
+        <div class="chips"><span>SQL</span><span>Python</span><span>scikit-learn</span><span>Power
+            BI</span><span>Tableau</span><span>Flask</span><span>Excel</span><span>Git</span></div>
       </div>
     </div>
   </section>
@@ -1472,13 +1493,15 @@
     <div class="ct">
       <div class="rv">
         <h3>Have a data problem?<br>Let's talk.</h3>
-        <p style="color:var(--mut)">Open to Data Analyst internships and placements. I usually reply quickly.</p>
-        <a class="ci" id="copy" href="https://mail.google.com/mail/?view=cm&fs=1&to=nihmathuu@gmail.com"
+        <p style="color:var(--mut)">Open to Data Analyst &amp; Machine Learning internships. I usually reply quickly.</p>
+        <a class="ci" id="copy" href="https://mail.google.com/mail/?view=cm&fs=1&to=nihmathh03@gmail.com"
           target="_blank" rel="noopener"><em>@</em><span><small>Email · open in
-              Gmail</small>nihmathuu@gmail.com</span></a>
+              Gmail</small>nihmathh03@gmail.com</span></a>
         <a class="ci" href="tel:+918825907526"><em>☎</em><span><small>Phone</small>+91 88259 07526</span></a>
-        <a class="ci" href="https://github.com/" target="_blank"
-          rel="noopener"><em>↗</em><span><small>GitHub</small>View repositories</span></a>
+        <a class="ci" href="https://www.linkedin.com/in/nihmathhh" target="_blank"
+          rel="noopener"><em>in</em><span><small>LinkedIn</small>linkedin.com/in/nihmathhh</span></a>
+        <a class="ci" href="https://github.com/Nihmath-2007" target="_blank"
+          rel="noopener"><em>↗</em><span><small>GitHub</small>github.com/Nihmath-2007</span></a>
         <div class="ci" style="cursor:default"><em>⌖</em><span><small>Location</small>Ramanathapuram, Tamil Nadu,
             India</span></div>
       </div>
@@ -1510,51 +1533,65 @@
     const P = [
       {
         n: "01",
-        t: "Student Academic Records Management System",
-        d: "A full-stack web application that helps an IT department manage student attendance, internal marks, and rankings through separate dashboards for HOD, Staff, and Students.",
-        live: "https://msec-it-dashboard.onrender.com",
-        tags: ["Full-Stack", "Python", "MySQL", "Flask", "HTML/CSS", "RBAC"],
-        stats: [["3", "role dashboards"], ["100%", "automated grading"], ["Real-Time", "attendance tracking"]],
-        flow: ["Role Authentication", "Attendance Logging", "Internal Marks Entry", "Rank Calculation", "Role Dashboards"],
+        t: "AI Data Insights Assistant (DataBot)",
+        d: "An AI assistant bot that automatically discovers hidden patterns and relationships in datasets, generates visualizations, and recommends plain-language business solutions.",
+        github: "https://github.com/Nihmath-2007/DataBot-AI-assistant",
+        tags: ["Python", "AI & Automation", "EDA", "Data Visualization", "Prompt Engineering"],
+        stats: [["Auto", "pattern discovery"], ["Auto", "chart generation"], ["AI", "business solutions"]],
+        flow: ["Raw Dataset", "Pattern Discovery", "Relationship Analysis", "Auto Visualizations", "Business Solutions"],
         pts: [
-          "Developed a <b>role-based full-stack web application</b> for an IT department featuring separate, secure dashboards for HOD, Staff, and Students.",
-          "Streamlined academic operations by automating <b>student attendance tracking</b>, <b>internal assessment marks computation</b>, and <b>dynamic departmental rankings</b>.",
-          "Engineered a normalized <b>MySQL database schema</b> and backend business logic ensuring data consistency, strict role-based access control, and reliable record exports."
+          "Built an <b>AI assistant bot</b> that automatically discovers hidden patterns and relationships in datasets and generates the matching visualizations without manual analysis.",
+          "Goes beyond charts by producing <b>plain-language business solutions and recommendations</b>, so non-technical stakeholders can act on the data."
         ]
       },
       {
         n: "02",
-        t: "E-Commerce Data Analysis",
-        d: "A 6-table relational MySQL database, a full Pandas ETL workflow and Power BI dashboards.",
-        tags: ["MySQL", "Python", "Pandas", "Power BI", "DAX"],
-        stats: [["99%", "fewer data inconsistencies"], ["3,000+", "records cleaned"], ["30+", "SQL queries"]],
-        flow: ["Raw data", "Pandas ETL", "Validation checks", "6-table MySQL", "30+ SQL queries", "Power BI"],
+        t: "Student Database Management System",
+        d: "A full-stack Flask & MySQL web app with role-based dashboards for HOD, Staff, and Students, SQL window-function rankings, charts, and OCR-based marks upload.",
+        live: "https://msec-it-dashboard.onrender.com",
+        github: "https://github.com/Nihmath-2007",
+        tags: ["Flask", "MySQL", "Python", "SQL Window Functions", "OCR", "HTML/CSS"],
+        stats: [["6", "MySQL tables"], ["62", "student dataset live"], ["3", "role dashboards"]],
+        flow: ["Role Auth", "6-Table MySQL", "OCR Marks Upload", "RANK / DENSE_RANK", "Role Dashboards"],
         pts: [
-          "Designed a <b>6-table relational MySQL database</b> and ran a full Python (Pandas) ETL workflow, verified through post-cleaning validation checks.",
-          "Wrote <b>30+ SQL queries</b> using joins, aggregations and GROUP BY logic against the relational database.",
-          "Built interactive <b>Power BI dashboards</b> with DAX measures, drill-through pages and cross-filtering to surface business-ready KPIs for stakeholder review."
+          "Built a <b>full-stack web app</b> with role-based dashboards for <b>HOD, Staff, and Students</b>, backed by a <b>6-table MySQL schema</b> covering students, staff, subjects, attendance, and internal marks.",
+          "Used SQL window functions (<b>RANK, DENSE_RANK</b>) for rankings; added attendance and marks charts and an <b>OCR-based marks upload</b>; deployed live for a <b>62-student dataset</b>."
         ]
       },
       {
         n: "03",
+        t: "E-Commerce Data Analysis",
+        d: "A 6-table relational MySQL database, full Pandas ETL workflow, 30+ SQL queries across 8 business areas, and interactive Power BI dashboards.",
+        github: "https://github.com/Nihmath-2007/E-commerce-data-Analysis-project",
+        tags: ["MySQL", "Python", "Pandas", "Power BI", "DAX"],
+        stats: [["99%", "fewer inconsistencies"], ["3,000+", "records cleaned"], ["8", "business areas"]],
+        flow: ["Raw data", "Pandas ETL", "Validation checks", "6-table MySQL", "30+ SQL queries", "Power BI"],
+        pts: [
+          "Reduced data inconsistencies by <b>99% across 3,000+ records</b> by designing a <b>6-table MySQL database</b> and a full Python (Pandas) ETL workflow with validation checks.",
+          "Delivered insights across <b>8 business areas</b> with <b>30+ SQL queries</b> and built interactive <b>Power BI dashboards</b> (DAX, drill-through, cross-filtering) for stakeholder KPIs."
+        ]
+      },
+      {
+        n: "04",
         t: "Customer Behavior Data Analysis",
-        d: "Purchasing patterns and customer segments, explained in a way non-technical stakeholders can use.",
+        d: "Identified customer segments and purchase trends using SQL and Python EDA, presented through Power BI visuals for non-technical stakeholders.",
+        github: "https://github.com/Nihmath-2007/Customer-behavior-analysis-project",
         tags: ["SQL", "Python", "EDA", "Power BI"],
-        stats: [["~50", "customer records"], ["SQL", "extraction & aggregation"], ["EDA", "in Python"]],
+        stats: [["SQL", "segmentation"], ["EDA", "in Python"], ["Power BI", "stakeholder visuals"]],
         flow: ["SQL extraction", "Aggregation", "EDA in Python", "Power BI visuals", "Stakeholder insights"],
         pts: [
-          "Identified key behavioral and purchasing patterns across <b>~50 customer records</b> by extracting and aggregating data with SQL and performing <b>exploratory data analysis</b> in Python.",
-          "Surfaced actionable customer segments and purchase trends by designing <b>Power BI visuals</b> and translating findings for non-technical stakeholders, supporting dashboard adoption for decision-making."
+          "Identified <b>customer segments and purchase trends</b> using SQL and Python exploratory data analysis (EDA).",
+          "Presented findings through <b>Power BI visuals</b> designed for non-technical stakeholders."
         ]
       }
     ];
 
-    $("#pj").innerHTML = P.map((p, i) => `<div class="pc rv" data-i="${i}" tabindex="0" role="button"><div class="n">${p.n}</div><div><h3>${p.t}</h3><p>${p.d}</p><div class="chips">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>${p.live ? `<div class="pc-act"><a class="pc-live" href="${p.live}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Live Demo ↗</a></div>` : ''}</div><div class="arr">→</div></div>`).join("");
+    $("#pj").innerHTML = P.map((p, i) => `<div class="pc rv" data-i="${i}" tabindex="0" role="button"><div class="n">${p.n}</div><div><h3>${p.t}</h3><p>${p.d}</p><div class="chips">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>${(p.live || p.github) ? `<div class="pc-act">${p.live ? `<a class="pc-live" href="${p.live}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Live Demo ↗</a>` : ''}${p.github ? `<a class="pc-live" href="${p.github}" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub ↗</a>` : ''}</div>` : ''}</div><div class="arr">→</div></div>`).join("");
 
     const modal = $("#modal"), mb = $("#mb");
     function openP(i) {
       const p = P[i];
-      mb.innerHTML = `<button class="btn-i x" onclick="closeP()" aria-label="Close">✕</button><p class="lbl">Project ${p.n}</p><h3>${p.t}</h3><p style="color:var(--mut)">${p.d}</p><div class="mst">${p.stats.map(s => `<div><strong>${s[0]}</strong><small>${s[1]}</small></div>`).join("")}</div><h4>Workflow</h4><div class="flow">${p.flow.map(f => `<span>${f}</span>`).join("<i>→</i>")}</div><h4>What I did</h4><ul>${p.pts.map(x => `<li>${x}</li>`).join("")}</ul><h4>Stack</h4><div class="chips">${p.tags.map(t => `<span>${t}</span>`).join("")}</div><div class="cta">${p.live ? `<a class="b f" href="${p.live}" target="_blank" rel="noopener">Live Demo ↗</a>` : ''}<a class="b${p.live ? '' : ' f'}" href="${p.github || 'https://github.com/'}" target="_blank" rel="noopener">View on GitHub ↗</a></div>`;
+      mb.innerHTML = `<button class="btn-i x" onclick="closeP()" aria-label="Close">✕</button><p class="lbl">Project ${p.n}</p><h3>${p.t}</h3><p style="color:var(--mut)">${p.d}</p><div class="mst">${p.stats.map(s => `<div><strong>${s[0]}</strong><small>${s[1]}</small></div>`).join("")}</div><h4>Workflow</h4><div class="flow">${p.flow.map(f => `<span>${f}</span>`).join("<i>→</i>")}</div><h4>What I did</h4><ul>${p.pts.map(x => `<li>${x}</li>`).join("")}</ul><h4>Stack</h4><div class="chips">${p.tags.map(t => `<span>${t}</span>`).join("")}</div><div class="cta">${p.live ? `<a class="b f" href="${p.live}" target="_blank" rel="noopener">Live Demo ↗</a>` : ''}<a class="b${p.live ? '' : ' f'}" href="${p.github || 'https://github.com/Nihmath-2007'}" target="_blank" rel="noopener">View on GitHub ↗</a></div>`;
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
     }
@@ -1563,11 +1600,11 @@
     modal.onclick = e => e.target === modal && closeP(); addEventListener("keydown", e => e.key === "Escape" && closeP());
 
     // marquee
-    const sk = ["Python", "SQL", "MySQL", "Power BI", "Tableau", "DAX", "Pandas", "Excel", "ETL", "EDA", "Data Storytelling"];
+    const sk = ["Python", "SQL", "MySQL", "scikit-learn", "Power BI", "Tableau", "DAX", "Pandas", "AI & Automation", "Flask", "ETL", "EDA", "Data Storytelling"];
     $("#mq").innerHTML = [...sk, ...sk].map(s => `<span>${s}</span>`).join("");
 
     // typing
-    const w = ["clear insights.", "SQL pipelines.", "Power BI dashboards.", "business decisions."]; let wi = 0, ci = 0, del = false;
+    const w = ["ML models.", "AI insights.", "SQL pipelines.", "Power BI dashboards.", "business decisions."]; let wi = 0, ci = 0, del = false;
     (function ty() { const el = $("#type"), cur = w[wi]; el.textContent = cur.slice(0, ci); if (!del && ci === cur.length) { del = true; return setTimeout(ty, 1600) } if (del && ci === 0) { del = false; wi = (wi + 1) % w.length } ci += del ? -1 : 1; setTimeout(ty, del ? 35 : 70) })();
 
     // nav pill
@@ -1771,7 +1808,7 @@
 
     // contact
     const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("s"); setTimeout(() => t.classList.remove("s"), 2400) };
-    $("#copy").onclick = () => { try { navigator.clipboard.writeText("nihmathuu@gmail.com").then(() => toast("Opening Gmail · Email copied ✓"), () => toast("Opening Gmail…")) } catch (e) { toast("Opening Gmail…") } };
+    $("#copy").onclick = () => { try { navigator.clipboard.writeText("nihmathh03@gmail.com").then(() => toast("Opening Gmail · Email copied ✓"), () => toast("Opening Gmail…")) } catch (e) { toast("Opening Gmail…") } };
     const form = $("#form"), fBtn = $("#fsub");
     form.onsubmit = async e => {
       e.preventDefault();
@@ -1802,7 +1839,7 @@
       } catch (err) {
         toast("Opening email app…");
         const mailBody = `Hi Nihmath,\n\n${message}\n\n— ${name} (${email})`;
-        location.href = `mailto:nihmathuu@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+        location.href = `mailto:nihmathh03@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
       } finally {
         fBtn.disabled = false;
         fBtn.innerHTML = origBtnText;
