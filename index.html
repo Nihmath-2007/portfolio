@@ -276,11 +276,11 @@
 
     /* HERO */
     #home {
-      min-height: 100vh;
+      min-height: auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding-top: 130px;
+      justify-content: flex-start;
+      padding-top: calc(96px + env(safe-area-inset-top, 0px));
       position: relative
     }
 
@@ -370,6 +370,7 @@
 
     .cta {
       display: flex;
+      align-items: center;
       gap: 14px;
       flex-wrap: wrap;
       margin-top: 34px
@@ -384,12 +385,12 @@
       border: 1px solid var(--fg);
       font-weight: 500;
       cursor: pointer;
-      background: none;
+      background: var(--bg);
       color: var(--fg);
       font-size: .95rem;
       position: relative;
       overflow: hidden;
-      transition: color .4s
+      isolation: isolate
     }
 
     .b::before {
@@ -399,28 +400,29 @@
       background: var(--fg);
       transform: translateY(101%);
       transition: transform .4s cubic-bezier(.7, 0, .2, 1);
-      z-index: -1
-    }
-
-    .b:hover {
-      color: var(--inv)
+      z-index: 0
     }
 
     .b:hover::before {
       transform: none
     }
 
+    .b > *,
+    .b .mag-txt {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      pointer-events: none;
+      color: #fff;
+      mix-blend-mode: difference
+    }
+
     .b.f {
-      background: var(--fg);
-      color: var(--inv)
+      background: var(--fg)
     }
 
     .b.f::before {
       background: var(--bg)
-    }
-
-    .b.f:hover {
-      color: var(--fg)
     }
 
     .stats {
@@ -983,63 +985,136 @@
     /* CONTACT */
     .ct {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 30px
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: center
     }
 
     .ct h3 {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      line-height: 1.1;
-      margin-bottom: 16px
+      font-size: clamp(1.5rem, 3.45vw, 2.45rem);
+      line-height: 1.12;
+      margin-bottom: 10px
     }
 
-    .ci {
+    .ct > div > p {
+      font-size: .92rem
+    }
+
+    /* @ibelick Dock */
+    .dock-slot {
+      margin-top: 10px;
+      height: 128px;
+      display: flex;
+      align-items: flex-end;
+      max-width: 100%
+    }
+
+    .dock-outer {
+      height: 64px;
+      display: flex;
+      align-items: flex-end;
+      max-width: 100%;
+      overflow: visible;
+      scrollbar-width: none
+    }
+
+    .dock-panel {
+      display: flex;
+      width: fit-content;
+      align-items: flex-end;
+      gap: 16px;
+      height: 64px;
+      padding: 0 16px 12px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line)
+    }
+
+    .dock-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      aspect-ratio: 1 / 1;
+      border-radius: 9999px;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      cursor: pointer;
+      flex: none;
+      text-decoration: none;
+      outline: none;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .dock-item:focus-visible {
+      border-color: var(--fg)
+    }
+
+    .dock-label {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      width: max-content;
+      white-space: pre;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 2px 8px;
+      font-size: 12px;
+      line-height: 1.3;
+      color: var(--fg);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-50%) translateY(0);
+      transition: opacity .2s ease, transform .2s ease
+    }
+
+    .dock-item[data-vis="true"] .dock-label {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-10px)
+    }
+
+    .dock-icon {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 18px 20px;
-      margin-top: 14px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      transition: .4s;
-      cursor: pointer;
-      background: none;
-      color: var(--fg);
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      pointer-events: none
+    }
+
+    .dock-icon svg {
       width: 100%;
-      text-align: left;
-      font: inherit
-    }
-
-    .ci:hover {
-      background: var(--fg);
-      color: var(--inv);
-      transform: translateX(8px)
-    }
-
-    .ci em {
-      font-style: normal;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid currentColor;
-      display: grid;
-      place-items: center;
-      flex: none
-    }
-
-    .ci small {
-      display: block;
-      opacity: .6;
-      font-size: .78rem
+      height: 100%
     }
 
     form {
-      display: grid;
-      gap: 22px
+      display: flex;
+      flex-direction: column;
+      gap: 16px
+    }
+
+    #contact form.card {
+      padding: 22px 24px;
+      border-radius: 16px;
+      height: 100%
     }
 
     .fl {
       position: relative
+    }
+
+    .fl:has(textarea) {
+      flex: 1;
+      display: flex;
+      flex-direction: column
+    }
+
+    .fl:has(textarea) textarea {
+      flex: 1;
+      min-height: 110px
     }
 
     .fl input,
@@ -1050,7 +1125,8 @@
       border-bottom: 1px solid var(--line);
       color: var(--fg);
       font: inherit;
-      padding: 22px 0 10px;
+      font-size: .92rem;
+      padding: 17px 0 8px;
       outline: 0;
       resize: none;
       transition: border-color .3s
@@ -1059,10 +1135,16 @@
     .fl label {
       position: absolute;
       left: 0;
-      top: 22px;
+      top: 17px;
       color: var(--mut);
+      font-size: .9rem;
       pointer-events: none;
       transition: .3s
+    }
+
+    #fsub {
+      padding: 12px 22px;
+      font-size: .9rem
     }
 
     .fl input:focus,
@@ -1171,7 +1253,7 @@
 
       #home {
         min-height: auto;
-        padding-top: 110px
+        padding-top: calc(84px + env(safe-area-inset-top, 0px))
       }
 
       .dot {
@@ -1196,7 +1278,8 @@
         margin-bottom: 26px
       }
 
-      .cta .b {
+      .cta .b,
+      .cta .chromatic-button {
         flex: 1;
         justify-content: center;
         padding: 14px 18px
@@ -1238,18 +1321,13 @@
         grid-template-columns: 1fr
       }
 
-      .ci {
-        padding: 14px;
-        gap: 12px
+      .dock-outer {
+        justify-content: flex-start
       }
 
-      .ci span {
-        min-width: 0;
-        overflow-wrap: anywhere
-      }
-
-      .ci:hover {
-        transform: none
+      .dock-panel {
+        gap: 10px;
+        padding: 0 12px 12px
       }
 
       .mb {
@@ -1350,7 +1428,135 @@
       }
     }
 
+    /*! ReactDrops Component License 1.0 - Copyright (c) 2026 ReactDrops (ChromaticButton) */
+    .chromatic-button {
+      position: relative;
+      isolation: isolate;
+      display: inline-grid;
+      place-items: center;
+      box-sizing: border-box;
+      min-width: 165.25px;
+      height: 48px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: calc(var(--chromatic-button-short-side, 100px) * var(--chromatic-button-radius, 0.5));
+      background: radial-gradient(
+        ellipse at var(--chromatic-fallback-focus, 35% 0%),
+        color-mix(in srgb, var(--chromatic-button-color, #b126ff) var(--chromatic-fallback-light, 70%), #000),
+        color-mix(in srgb, var(--chromatic-button-color, #b126ff) 6%, #000) 70%
+      );
+      box-shadow:
+        inset 0 -2px 7px color-mix(in srgb, var(--chromatic-button-color, #b126ff) 40%, transparent),
+        inset 2px 0 6px color-mix(in srgb, var(--chromatic-button-color, #b126ff) 20%, transparent);
+      color: #fff;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: .95rem;
+      font-weight: 500;
+      line-height: 20px;
+      letter-spacing: -0.13px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 220ms ease, background-position 220ms ease;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .chromatic-button .chromatic-surface {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none
+    }
+
+    .chromatic-button:has([data-renderer='webgl']) {
+      background: transparent;
+      box-shadow: none
+    }
+
+    .chromatic-button-content {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: none
+    }
+
+    .chromatic-button[data-entrance='blur-up'] {
+      animation: chromatic-button-blur-up calc(700ms / var(--chromatic-entrance-speed, 1)) cubic-bezier(0.16, 1, 0.3, 1) backwards
+    }
+
+    .chromatic-button[data-entrance='zoom'] {
+      animation: chromatic-button-zoom calc(600ms / var(--chromatic-entrance-speed, 1)) cubic-bezier(0.16, 1, 0.3, 1) backwards
+    }
+
+    @keyframes chromatic-button-blur-up {
+      from {
+        opacity: 0;
+        filter: blur(var(--chromatic-entrance-blur, 10px));
+        translate: 0 var(--chromatic-entrance-distance, 20px)
+      }
+      to {
+        opacity: var(--chromatic-button-opacity, 1);
+        filter: blur(0);
+        translate: 0 0
+      }
+    }
+
+    @keyframes chromatic-button-zoom {
+      from {
+        opacity: 0;
+        scale: var(--chromatic-entrance-scale, 0.65)
+      }
+      to {
+        opacity: var(--chromatic-button-opacity, 1);
+        scale: 1
+      }
+    }
+
+    .chromatic-button:not(:has([data-renderer='webgl'])):not([data-hover-effect='none']):not(:disabled):is(:hover, :focus-visible) {
+      --chromatic-fallback-light: 85%
+    }
+
+    .chromatic-button[data-hover-effect='flow']:not(:has([data-renderer='webgl'])):not(:disabled):is(:hover, :focus-visible) {
+      --chromatic-fallback-focus: 65% 70%
+    }
+
+    .chromatic-button:focus-visible {
+      outline: 2px solid #d8b8ff;
+      outline-offset: 5px
+    }
+
+    .chromatic-button:not([data-hover-effect='brighten']) {
+      transition: background-position 220ms ease
+    }
+
+    .chromatic-button[data-hover-effect='brighten']:not(:disabled):focus-visible {
+      transform: translateY(-2px)
+    }
+
+    @media (hover: hover) {
+      .chromatic-button[data-hover-effect='brighten']:not(:disabled):hover {
+        transform: translateY(-2px)
+      }
+    }
+
+    .chromatic-button:disabled {
+      --chromatic-button-opacity: 0.45;
+      cursor: not-allowed;
+      opacity: 0.45
+    }
+
     @media(prefers-reduced-motion:reduce) {
+      .chromatic-button {
+        transition: none
+      }
+      .chromatic-button[data-entrance] {
+        animation: none
+      }
+      .chromatic-button[data-hover-effect='brighten']:not(:disabled):is(:hover, :focus-visible) {
+        transform: none
+      }
       * {
         animation: none !important;
         transition: none !important
@@ -1378,14 +1584,17 @@
   </nav>
 
   <section id="home">
-    <div class="dot"><b></b>Open to Data Analyst / Machine Learning internships</div>
     <h1><span><i>Mohamed</i></span><span><i>Nihmathullah</i></span></h1>
     <p class="role">I turn raw data into <b id="type"></b></p>
     <p class="hp">B.Tech Information Technology student (Class of 2028) combining data analytics, machine learning and AI
       to turn raw data into business decisions — from data cleaning and model building to SQL pipelines, Power BI
       dashboards and deployment.</p>
-    <div class="cta"><a href="Nihmath_Resume.pdf" target="_blank" rel="noopener" class="b f">View Resume ↗</a><a
-        href="#contact" class="b">Let's Talk</a></div>
+    <div class="cta"><button type="button" id="resumeBtn" class="chromatic-button" data-hover-effect="brighten"
+        data-entrance="blur-up"
+        style="--chromatic-button-color:#b126ff;--chromatic-button-radius:0.5;--chromatic-entrance-speed:1;--chromatic-entrance-blur:10px;--chromatic-entrance-distance:20px;--chromatic-entrance-scale:0.65"
+        onclick="window.open('Nihmath_Resume.pdf','_blank','noopener')"><canvas class="chromatic-surface"
+          aria-hidden="true"></canvas><span class="chromatic-button-content">View Resume ↗</span></button><a
+        href="#contact" class="b" id="talkBtn"><span class="mag-txt">Let's Talk</span></a></div>
     <div class="stats">
       <div><strong data-n="99" data-s="%">0</strong><small>fewer data inconsistencies</small></div>
       <div><strong data-n="3000" data-s="+">0</strong><small>records processed</small></div>
@@ -1492,18 +1701,60 @@
     <p class="lbl rv">04 — Contact</p>
     <div class="ct">
       <div class="rv">
-        <h3>Have a data problem?<br>Let's talk.</h3>
+        <h3><span style="white-space:nowrap">Have a data problem?</span><br>Let's talk.</h3>
         <p style="color:var(--mut)">Open to Data Analyst &amp; Machine Learning internships. I usually reply quickly.</p>
-        <a class="ci" id="copy" href="https://mail.google.com/mail/?view=cm&fs=1&to=nihmathh03@gmail.com"
-          target="_blank" rel="noopener"><em>@</em><span><small>Email · open in
-              Gmail</small>nihmathh03@gmail.com</span></a>
-        <a class="ci" href="tel:+918825907526"><em>☎</em><span><small>Phone</small>+91 88259 07526</span></a>
-        <a class="ci" href="https://www.linkedin.com/in/nihmathhh" target="_blank"
-          rel="noopener"><em>in</em><span><small>LinkedIn</small>linkedin.com/in/nihmathhh</span></a>
-        <a class="ci" href="https://github.com/Nihmath-2007" target="_blank"
-          rel="noopener"><em>↗</em><span><small>GitHub</small>github.com/Nihmath-2007</span></a>
-        <div class="ci" style="cursor:default"><em>⌖</em><span><small>Location</small>Ramanathapuram, Tamil Nadu,
-            India</span></div>
+        <div class="dock-slot">
+        <div class="dock-outer" id="contactDock">
+          <div class="dock-panel" role="toolbar" aria-label="Contact links dock">
+            <a class="dock-item" id="copy"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=nihmathh03@gmail.com" target="_blank" rel="noopener"
+              aria-label="Email">
+              <span class="dock-label" role="tooltip">Email</span>
+              <span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg></span>
+            </a>
+            <a class="dock-item" href="tel:+918825907526" aria-label="Phone">
+              <span class="dock-label" role="tooltip">Phone</span>
+              <span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg></span>
+            </a>
+            <a class="dock-item" href="https://www.linkedin.com/in/nihmathhh" target="_blank" rel="noopener"
+              aria-label="LinkedIn">
+              <span class="dock-label" role="tooltip">LinkedIn</span>
+              <span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg></span>
+            </a>
+            <a class="dock-item" href="https://github.com/Nihmath-2007" target="_blank" rel="noopener"
+              aria-label="GitHub">
+              <span class="dock-label" role="tooltip">GitHub</span>
+              <span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg></span>
+            </a>
+            <button type="button" class="dock-item" id="locBtn" aria-label="Location">
+              <span class="dock-label" role="tooltip">Ramanathapuram, India</span>
+              <span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg></span>
+            </button>
+          </div>
+        </div>
+        </div>
       </div>
       <form class="card rv" id="form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="8ce9d7f1-2108-4a7e-b1a0-86d877ff3815">
@@ -1512,14 +1763,14 @@
         <div class="fl"><input id="fe" name="email" type="email" placeholder=" " required><label for="fe">Your
             email</label></div>
         <div class="fl"><input id="fs" name="subject" placeholder=" "><label for="fs">Subject</label></div>
-        <div class="fl"><textarea id="fm" name="message" rows="5" placeholder=" " required></textarea><label
+        <div class="fl"><textarea id="fm" name="message" rows="3" placeholder=" " required></textarea><label
             for="fm">Message</label></div>
-        <button class="b f" id="fsub" type="submit" style="justify-content:center">Send message →</button>
+        <button class="b f" id="fsub" type="submit" style="justify-content:center"><span class="mag-txt">Send message
+            →</span></button>
       </form>
     </div>
   </section>
-  <footer><span>© 2026 Mohamed Nihmathullah S</span><span>Built with HTML, CSS &amp; JS — in black &amp; white.</span>
-  </footer>
+  <footer></footer>
 
   <div id="modal">
     <div class="mb" id="mb"></div>
@@ -1533,19 +1784,6 @@
     const P = [
       {
         n: "01",
-        t: "AI Data Insights Assistant (DataBot)",
-        d: "An AI assistant bot that automatically discovers hidden patterns and relationships in datasets, generates visualizations, and recommends plain-language business solutions.",
-        github: "https://github.com/Nihmath-2007/DataBot-AI-assistant",
-        tags: ["Python", "AI & Automation", "EDA", "Data Visualization", "Prompt Engineering"],
-        stats: [["Auto", "pattern discovery"], ["Auto", "chart generation"], ["AI", "business solutions"]],
-        flow: ["Raw Dataset", "Pattern Discovery", "Relationship Analysis", "Auto Visualizations", "Business Solutions"],
-        pts: [
-          "Built an <b>AI assistant bot</b> that automatically discovers hidden patterns and relationships in datasets and generates the matching visualizations without manual analysis.",
-          "Goes beyond charts by producing <b>plain-language business solutions and recommendations</b>, so non-technical stakeholders can act on the data."
-        ]
-      },
-      {
-        n: "02",
         t: "Student Database Management System",
         d: "A full-stack Flask & MySQL web app with role-based dashboards for HOD, Staff, and Students, SQL window-function rankings, charts, and OCR-based marks upload.",
         live: "https://msec-it-dashboard.onrender.com",
@@ -1556,6 +1794,19 @@
         pts: [
           "Built a <b>full-stack web app</b> with role-based dashboards for <b>HOD, Staff, and Students</b>, backed by a <b>6-table MySQL schema</b> covering students, staff, subjects, attendance, and internal marks.",
           "Used SQL window functions (<b>RANK, DENSE_RANK</b>) for rankings; added attendance and marks charts and an <b>OCR-based marks upload</b>; deployed live for a <b>62-student dataset</b>."
+        ]
+      },
+      {
+        n: "02",
+        t: "AI Data Insights Assistant (DataBot)",
+        d: "An AI assistant bot that automatically discovers hidden patterns and relationships in datasets, generates visualizations, and recommends plain-language business solutions.",
+        github: "https://github.com/Nihmath-2007/DataBot-AI-assistant",
+        tags: ["Python", "AI & Automation", "EDA", "Data Visualization", "Prompt Engineering"],
+        stats: [["Auto", "pattern discovery"], ["Auto", "chart generation"], ["AI", "business solutions"]],
+        flow: ["Raw Dataset", "Pattern Discovery", "Relationship Analysis", "Auto Visualizations", "Business Solutions"],
+        pts: [
+          "Built an <b>AI assistant bot</b> that automatically discovers hidden patterns and relationships in datasets and generates the matching visualizations without manual analysis.",
+          "Goes beyond charts by producing <b>plain-language business solutions and recommendations</b>, so non-technical stakeholders can act on the data."
         ]
       },
       {
@@ -1591,7 +1842,7 @@
     const modal = $("#modal"), mb = $("#mb");
     function openP(i) {
       const p = P[i];
-      mb.innerHTML = `<button class="btn-i x" onclick="closeP()" aria-label="Close">✕</button><p class="lbl">Project ${p.n}</p><h3>${p.t}</h3><p style="color:var(--mut)">${p.d}</p><div class="mst">${p.stats.map(s => `<div><strong>${s[0]}</strong><small>${s[1]}</small></div>`).join("")}</div><h4>Workflow</h4><div class="flow">${p.flow.map(f => `<span>${f}</span>`).join("<i>→</i>")}</div><h4>What I did</h4><ul>${p.pts.map(x => `<li>${x}</li>`).join("")}</ul><h4>Stack</h4><div class="chips">${p.tags.map(t => `<span>${t}</span>`).join("")}</div><div class="cta">${p.live ? `<a class="b f" href="${p.live}" target="_blank" rel="noopener">Live Demo ↗</a>` : ''}<a class="b${p.live ? '' : ' f'}" href="${p.github || 'https://github.com/Nihmath-2007'}" target="_blank" rel="noopener">View on GitHub ↗</a></div>`;
+      mb.innerHTML = `<button class="btn-i x" onclick="closeP()" aria-label="Close">✕</button><p class="lbl">Project ${p.n}</p><h3>${p.t}</h3><p style="color:var(--mut)">${p.d}</p><div class="mst">${p.stats.map(s => `<div><strong>${s[0]}</strong><small>${s[1]}</small></div>`).join("")}</div><h4>Workflow</h4><div class="flow">${p.flow.map(f => `<span>${f}</span>`).join("<i>→</i>")}</div><h4>What I did</h4><ul>${p.pts.map(x => `<li>${x}</li>`).join("")}</ul><h4>Stack</h4><div class="chips">${p.tags.map(t => `<span>${t}</span>`).join("")}</div><div class="cta">${p.live ? `<a class="b f" href="${p.live}" target="_blank" rel="noopener"><span>Live Demo ↗</span></a>` : ''}<a class="b${p.live ? '' : ' f'}" href="${p.github || 'https://github.com/Nihmath-2007'}" target="_blank" rel="noopener"><span>View on GitHub ↗</span></a></div>`;
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
     }
@@ -1761,8 +2012,8 @@
       }
     });
 
-    // smooth black perimeter line hover fx everywhere except #projects
-    const lineTargets = $$("section:not(#projects) .card, .stats > div, .dot");
+    // smooth black perimeter line hover fx everywhere except #projects (and not .dot)
+    const lineTargets = $$("section:not(#projects) .card, .stats > div");
     function syncLine(el, svg, rect) {
       const w = el.offsetWidth, h = el.offsetHeight;
       if (!w || !h) return;
@@ -1806,16 +2057,563 @@
     }
     addEventListener("resize", () => lineItems.forEach(([el, svg, rect]) => syncLine(el, svg, rect)));
 
+    /*! ReactDrops Component License 1.0 - Copyright (c) 2026 ReactDrops (ChromaticButton WebGL Surface) */
+    (function initChromaticButton() {
+      const btn = $("#resumeBtn");
+      if (!btn) return;
+      const canvas = btn.querySelector(".chromatic-surface");
+      if (!canvas) return;
+
+      const updateShortSide = () => {
+        btn.style.setProperty("--chromatic-button-short-side", `${Math.min(btn.clientWidth, btn.clientHeight)}px`);
+      };
+      updateShortSide();
+      if (window.ResizeObserver) new ResizeObserver(updateShortSide).observe(btn);
+
+      const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+      if (!gl) return;
+
+      const cfg = {
+        color: [0xb1 / 255, 0x26 / 255, 0xff / 255],
+        color2: [0xff / 255, 0x17 / 255, 0x7c / 255],
+        color3: [0x35 / 255, 0xd3 / 255, 0xff / 255],
+        colorMode: 3, // spectrum
+        speed: 0.7,
+        paused: false,
+        phase: 0,
+        feather: 100,
+        projectionScale: 174.7,
+        centerProjectionScale: 174,
+        borderRadius: 50,
+        intensity: 1.4,
+        grain: 0.105,
+        seed: 7,
+        hoverEffect: 1 // brighten
+      };
+
+      function buildField() {
+        const size = 128;
+        const targetVal = [[0, 0.024], [0.05, 0.078], [0.25, 0.157], [0.5, 0.243], [0.75, 0.325], [0.9, 0.4], [0.97, 0.459], [0.995, 0.506], [1, 0.533]];
+        const hash = (x, y, s) => {
+          let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0;
+          h = Math.imul(h ^ (h >>> 13), 1274126177);
+          h ^= h >>> 16;
+          return (h >>> 0) / 4294967295;
+        };
+        const pNoise = (x, y, period, s) => {
+          const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
+          const sx = fx * fx * fx * (fx * (fx * 6 - 15) + 10);
+          const sy = fy * fy * fy * (fy * (fy * 6 - 15) + 10);
+          const wrap = v => ((v % period) + period) % period;
+          const a = hash(wrap(x0), y0, s), b = hash(wrap(x0 + 1), y0, s), c = hash(wrap(x0), y0 + 1, s), d = hash(wrap(x0 + 1), y0 + 1, s);
+          return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+        };
+        const fractal = (basePeriod, octaves, s) => {
+          const vals = new Float32Array(size * size);
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              let sum = 0, amp = 1, norm = 0;
+              for (let o = 0; o < octaves; o++) {
+                const p = basePeriod << o;
+                sum += amp * pNoise((x / size) * p, (y / size) * (p / 2), p, s + o * 97);
+                norm += amp;
+                amp *= 0.5;
+              }
+              vals[y * size + x] = sum / norm;
+            }
+          }
+          return vals;
+        };
+        const matchQ = (vals, q) => {
+          const order = Array.from(vals.keys()).sort((a, b) => vals[a] - vals[b]);
+          const out = new Float32Array(vals.length);
+          order.forEach((idx, rank) => {
+            const share = rank / (vals.length - 1);
+            let k = 1;
+            while (k < q.length - 1 && q[k][0] < share) k++;
+            const [s0, v0] = q[k - 1], [s1, v1] = q[k];
+            out[idx] = v0 + ((share - s0) / Math.max(1e-6, s1 - s0)) * (v1 - v0);
+          });
+          return out;
+        };
+        const norm = (vals, mean, dev) => {
+          let tot = 0;
+          for (const v of vals) tot += v;
+          const cm = tot / vals.length;
+          let vr = 0;
+          for (const v of vals) vr += (v - cm) ** 2;
+          const cd = Math.sqrt(vr / vals.length) || 1;
+          return vals.map(v => mean + ((v - cm) / cd) * dev);
+        };
+        const hsv2rgb = (h, s, v) => {
+          const i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+          switch (((i % 6) + 6) % 6) {
+            case 0: return [v, t, p];
+            case 1: return [q, v, p];
+            case 2: return [p, v, t];
+            case 3: return [p, q, v];
+            case 4: return [t, p, v];
+            default: return [v, p, q];
+          }
+        };
+        const value = matchQ(fractal(4, 4, 11), targetVal);
+        const hue = norm(fractal(3, 3, 29), 0.83, 0.05);
+        const sat = norm(fractal(5, 2, 53), 0.988, 0.03);
+        const bytes = new Uint8Array(size * size * 4);
+        for (let i = 0; i < size * size; i++) {
+          const [r, g, b] = hsv2rgb(((hue[i] % 1) + 1) % 1, Math.min(1, Math.max(0.8, sat[i])), value[i]);
+          bytes[i * 4] = Math.round(r * 255);
+          bytes[i * 4 + 1] = Math.round(g * 255);
+          bytes[i * 4 + 2] = Math.round(b * 255);
+          bytes[i * 4 + 3] = 255;
+        }
+        return bytes;
+      }
+
+      const vSrc = `attribute vec2 a_position;varying vec2 v_uv;void main(){v_uv=a_position*.5+.5;gl_Position=vec4(a_position,0.,1.);}`;
+      const fSrc = `
+#ifdef USE_CHROMATIC_DERIVATIVES
+#extension GL_OES_standard_derivatives : enable
+#endif
+#ifdef USE_CHROMATIC_TEXTURE_LOD
+#extension GL_EXT_shader_texture_lod : enable
+#endif
+precision highp float;
+varying vec2 v_uv;
+uniform vec2 u_size;
+uniform vec2 u_resolution;
+uniform vec2 u_grid;
+uniform float u_gap;
+uniform float u_time;
+uniform float u_phase;
+uniform float u_feather;
+uniform float u_projectionScale;
+uniform float u_centerProjectionScale;
+uniform float u_borderRadius;
+uniform float u_intensity;
+uniform float u_grain;
+uniform float u_spread;
+uniform float u_seed;
+uniform vec3 u_color;
+uniform float u_colorMode;
+uniform vec3 u_color2;
+uniform vec3 u_color3;
+uniform sampler2D u_field;
+uniform float u_hover;
+uniform float u_hoverEffect;
+uniform vec2 u_hoverPosition;
+float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+vec3 hsv(vec3 c){vec3 p=abs(fract(c.xxx+vec3(0.,2./3.,1./3.))*6.-3.);return c.z*mix(vec3(1.),clamp(p-1.,0.,1.),c.y);}
+vec3 rgbToHsv(vec3 c){vec4 k=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,k.wz),vec4(c.gb,k.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y);return vec3(abs(q.z+(q.w-q.y)/(6.*d+1.e-8)),d/(q.x+1.e-8),q.x);}
+mat2 rotate(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
+vec3 rotatedField(vec2 source,float t,float tile){
+  vec2 uv=source*vec2(3.14159265,1.57079633);
+  vec3 sphere=vec3(cos(uv.y)*sin(uv.x),sin(uv.y),cos(uv.y)*cos(uv.x));
+  sphere.xy=rotate(sin(t*.22+tile*3.1)*.55)*sphere.xy;
+  sphere.yz=rotate(sin(t*.18+tile*2.4)*.55)*sphere.yz;
+  sphere.xz=rotate(t*.16+tile*6.28)*sphere.xz;
+  vec2 fieldUv=vec2(atan(sphere.x,sphere.z)/6.283185+.5,asin(clamp(sphere.y,-1.,1.))/3.141593+.5);
+#ifdef USE_CHROMATIC_TEXTURE_LOD
+  vec2 dx=dFdx(fieldUv);vec2 dy=dFdy(fieldUv);
+  dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);
+  return texture2DGradEXT(u_field,fieldUv,dx,dy).rgb;
+#else
+  return texture2D(u_field,fieldUv).rgb;
+#endif
+}
+vec3 blurredField(vec2 source,float t,float tile){
+  float b=.045;
+  vec3 c=rotatedField(source,t,tile)*.28;
+  c+=(rotatedField(source+vec2(b,0),t,tile)+rotatedField(source-vec2(b,0),t,tile)+rotatedField(source+vec2(0,b),t,tile)+rotatedField(source-vec2(0,b),t,tile))*.12;
+  c+=(rotatedField(source+vec2(b,b),t,tile)+rotatedField(source-vec2(b,b),t,tile)+rotatedField(source+vec2(b,-b),t,tile)+rotatedField(source+vec2(-b,b),t,tile))*.06;
+  return c;
+}
+vec2 projectedSource(vec2 p,float fov){vec2 angle=p*fov;float lo=clamp(angle.x,-1.565,1.565);float la=clamp(angle.y,-1.565,1.565);return vec2(tan(lo),tan(la)/max(.005,cos(lo)))/tan(fov);}
+vec2 contourExtent(){vec2 h=max(vec2(2.),(u_size/u_grid-u_gap)*.5);return h/min(h.x,h.y);}
+float contourRadius(vec2 p){
+  vec2 dir=abs(p)/max(length(p),.000001);vec2 ext=contourExtent();vec2 ctr=ext-u_borderRadius;
+  if(dir.y*ext.x<=dir.x*ctr.y)return ext.x/max(dir.x,.000001);
+  if(dir.x*ext.y<=dir.y*ctr.x)return ext.y/max(dir.y,.000001);
+  float cr=dir.x*ctr.y-dir.y*ctr.x;
+  return dot(dir,ctr)+sqrt(max(u_borderRadius*u_borderRadius-cr*cr,0.));
+}
+float contourBoundary(vec2 p){if(u_borderRadius<0.)return max(abs(p.x),abs(p.y));vec2 ph=p*contourExtent();return length(ph)/max(contourRadius(ph),.000001);}
+vec2 materialSource(vec2 p,float fov,float cFov){
+  if(u_borderRadius>=0.){
+    float r=contourBoundary(p);float a=mix(cFov,fov,smoothstep(.8,.95,r));
+    float pr=tan(min(r*a,1.565))/tan(a);return p/max(length(p),.000001)*pr;
+  }
+  float rim=smoothstep(.8,.95,max(abs(p.x),abs(p.y)));
+  return mix(projectedSource(p,cFov),projectedSource(p,fov),rim);
+}
+float projectedBoundary(vec2 p,float fov,float cFov){vec2 s=materialSource(p,fov,cFov);return u_borderRadius<0.?max(abs(s.x),abs(s.y)):length(s);}
+void main(){
+  vec2 cellSize=u_size/u_grid;
+  vec2 pixel=vec2(v_uv.x,1.-v_uv.y)*u_size;
+  vec2 id=floor(pixel/cellSize);
+  vec2 halfSize=max(vec2(2.),(cellSize-u_gap)*.5);
+  vec2 p=(mod(pixel,cellSize)-cellSize*.5)/halfSize;
+  float tile=fract(dot(id,vec2(.754877666,.569840296))+u_seed*.1031);
+  float t=u_time+u_phase*6.283185;
+  if(u_hoverEffect>1.5&&u_hoverEffect<2.5)t+=u_hover*1.25;
+  float fov=radians(u_projectionScale*.5);
+  float cFov=radians(u_centerProjectionScale*.5);
+  vec2 source=materialSource(p,fov,cFov);
+  float boundary=u_borderRadius<0.?max(abs(source.x),abs(source.y)):length(source);
+  float boxBoundary=contourBoundary(p);
+  float edgeWidth;float boxWidth;
+#ifdef USE_CHROMATIC_DERIVATIVES
+  edgeWidth=fwidth(boundary);boxWidth=fwidth(boxBoundary);
+#else
+  vec2 dp=u_size/u_resolution/halfSize;vec2 dx=vec2(dp.x*.5,0.);vec2 dy=vec2(0.,dp.y*.5);
+  edgeWidth=abs(projectedBoundary(p+dx,fov,cFov)-projectedBoundary(p-dx,fov,cFov))+abs(projectedBoundary(p+dy,fov,cFov)-projectedBoundary(p-dy,fov,cFov));
+  boxWidth=abs(contourBoundary(p+dx)-contourBoundary(p-dx))+abs(contourBoundary(p+dy)-contourBoundary(p-dy));
+#endif
+  edgeWidth=max(edgeWidth,.0001);boxWidth=max(boxWidth,.0001);
+  float feather=clamp(u_feather/360.,.001,1.);
+  float opacity=1.-smoothstep(1.-feather-edgeWidth*.5,1.+edgeWidth*.5,boundary);
+  opacity*=1.-smoothstep(1.-boxWidth*.5,1.+boxWidth*.5,boxBoundary);
+  vec2 sampleSource=source;
+  if(u_hoverEffect>2.5)sampleSource-=u_hoverPosition*u_hover*.18;
+  vec3 sourceColor=blurredField(sampleSource,t,tile);
+  float intensity=u_intensity;
+  if(u_hoverEffect>.5&&u_hoverEffect<1.5)intensity*=1.+u_hover*.3;
+  if(u_hoverEffect>2.5){vec2 l=p-u_hoverPosition;intensity*=1.+u_hover*.4*exp(-dot(l,l)*3.);}
+  vec3 sourceHsv=rgbToHsv(sourceColor);vec3 base=rgbToHsv(u_color);
+  float hue=sourceHsv.x+base.x-.81+tile*u_spread+t*.075;
+  vec3 color=hsv(vec3(hue,sourceHsv.y*base.y,min(1.,sourceHsv.z*1.75*intensity*base.z)));
+  if(u_colorMode<2.5){
+    vec3 palette=u_color;
+    if(u_colorMode>.5){
+      float flow=.5-.5*cos((tile*u_spread+t*.075)*6.283185);
+      palette=mix(u_color,u_color2,flow);
+      if(u_colorMode>1.5)palette=flow<.5?mix(u_color,u_color2,flow*2.):mix(u_color2,u_color3,flow*2.-1.);
+    }
+    vec3 pHsv=rgbToHsv(palette);
+    color=hsv(vec3(pHsv.xy,min(1.,sourceHsv.z*1.75*intensity*pHsv.z)));
+  }
+  color+=(hash(vec3(floor(pixel*1.5),u_seed))-.5)*u_grain*(.1+length(color)*.15);
+  gl_FragColor=vec4(max(color,0.)*opacity,opacity);
+}`;
+
+      let program = null, buffer = null, vertex = null, fragment = null, texture = null;
+      let uniforms = {}, frame = 0, previous = 0, elapsed = 0, hover = 0, hoverTarget = 0;
+      let pointerOver = false, keyboardFocus = false, visible = true, lost = false, mipmaps = false;
+      let width = 1, height = 1;
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const fieldBytes = buildField();
+
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { gl.deleteShader(sh); return null; }
+        return sh;
+      };
+      const release = () => {
+        gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteShader(vertex); gl.deleteShader(fragment); gl.deleteTexture(texture);
+        buffer = program = vertex = fragment = texture = null;
+      };
+      const initialize = () => {
+        vertex = compile(gl.VERTEX_SHADER, vSrc);
+        const deriv = !!gl.getExtension("OES_standard_derivatives");
+        mipmaps = deriv && !!gl.getExtension("EXT_shader_texture_lod");
+        const defs = (deriv ? "#define USE_CHROMATIC_DERIVATIVES\n" : "") + (mipmaps ? "#define USE_CHROMATIC_TEXTURE_LOD\n" : "");
+        fragment = compile(gl.FRAGMENT_SHADER, defs + fSrc);
+        if (!vertex || !fragment) { release(); return; }
+        program = gl.createProgram();
+        gl.attachShader(program, vertex); gl.attachShader(program, fragment); gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { release(); return; }
+        gl.useProgram(program);
+        buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+        const pos = gl.getAttribLocation(program, "a_position");
+        gl.enableVertexAttribArray(pos);
+        gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+        texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 128, 128, 0, gl.RGBA, gl.UNSIGNED_BYTE, fieldBytes);
+        if (mipmaps) {
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        }
+        ["size", "resolution", "grid", "gap", "time", "phase", "feather", "projectionScale", "centerProjectionScale", "borderRadius", "intensity", "grain", "spread", "seed", "color", "colorMode", "color2", "color3", "field", "hover", "hoverEffect", "hoverPosition"]
+          .forEach(n => { uniforms[n] = gl.getUniformLocation(program, "u_" + n); });
+        canvas.dataset.renderer = "webgl";
+      };
+
+      const canAnimate = () => !!program && !lost && visible && !document.hidden && !motion.matches && ((!cfg.paused && cfg.speed !== 0) || Math.abs(hoverTarget - hover) > 0.001);
+      const draw = () => {
+        if (!program || lost) return;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uniforms.size, width, height);
+        gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
+        gl.uniform2f(uniforms.grid, 1, 1);
+        gl.uniform1f(uniforms.gap, 0);
+        gl.uniform1f(uniforms.time, elapsed);
+        gl.uniform1f(uniforms.hover, btn.disabled ? 0 : hover);
+        gl.uniform1f(uniforms.hoverEffect, cfg.hoverEffect);
+        gl.uniform2f(uniforms.hoverPosition, 0, 0);
+        gl.uniform1f(uniforms.phase, cfg.phase);
+        gl.uniform1f(uniforms.feather, cfg.feather);
+        gl.uniform1f(uniforms.projectionScale, cfg.projectionScale);
+        gl.uniform1f(uniforms.centerProjectionScale, cfg.centerProjectionScale);
+        gl.uniform1f(uniforms.borderRadius, cfg.borderRadius / 50);
+        gl.uniform1f(uniforms.intensity, cfg.intensity);
+        gl.uniform1f(uniforms.grain, cfg.grain);
+        gl.uniform1f(uniforms.spread, 0);
+        gl.uniform1f(uniforms.seed, cfg.seed);
+        gl.uniform3fv(uniforms.color, cfg.color);
+        gl.uniform1f(uniforms.colorMode, cfg.colorMode);
+        gl.uniform3fv(uniforms.color2, cfg.color2);
+        gl.uniform3fv(uniforms.color3, cfg.color3);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.uniform1i(uniforms.field, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      };
+
+      const tick = now => {
+        frame = 0;
+        if (!canAnimate()) { previous = 0; return; }
+        if (previous) {
+          const delta = Math.min((now - previous) / 1000, 0.1);
+          if (!cfg.paused) elapsed += delta * cfg.speed;
+          hover += (hoverTarget - hover) * (1 - Math.exp(-delta * 14));
+          if (Math.abs(hoverTarget - hover) <= 0.001) hover = hoverTarget;
+        }
+        previous = now;
+        draw();
+        if (canAnimate()) frame = requestAnimationFrame(tick);
+      };
+
+      const syncHover = () => {
+        hoverTarget = !btn.disabled && (pointerOver || keyboardFocus) ? 1 : 0;
+        if (motion.matches || btn.disabled) hover = hoverTarget;
+      };
+      const wakeHover = () => {
+        syncHover();
+        if (!frame) { previous = 0; draw(); if (canAnimate()) frame = requestAnimationFrame(tick); }
+      };
+      const refresh = () => {
+        cancelAnimationFrame(frame); frame = 0; previous = 0;
+        syncHover(); draw();
+        if (canAnimate()) frame = requestAnimationFrame(tick);
+      };
+      const resize = () => {
+        width = Math.max(1, canvas.clientWidth);
+        height = Math.max(1, canvas.clientHeight);
+        const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1500000 / (width * height)));
+        canvas.width = Math.max(1, Math.round(width * dpr));
+        canvas.height = Math.max(1, Math.round(height * dpr));
+        refresh();
+      };
+
+      initialize();
+      btn.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") { pointerOver = true; wakeHover(); } });
+      btn.addEventListener("pointerleave", () => { pointerOver = false; wakeHover(); });
+      btn.addEventListener("pointercancel", () => { pointerOver = false; wakeHover(); });
+      btn.addEventListener("focus", () => { keyboardFocus = btn.matches(":focus-visible"); wakeHover(); });
+      btn.addEventListener("blur", () => { keyboardFocus = false; wakeHover(); });
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+      if (window.IntersectionObserver) new IntersectionObserver(([e]) => { visible = e.isIntersecting; refresh(); }).observe(canvas);
+      document.addEventListener("visibilitychange", refresh);
+      motion.addEventListener("change", refresh);
+      canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; cancelAnimationFrame(frame); delete canvas.dataset.renderer; });
+      canvas.addEventListener("webglcontextrestored", () => { lost = false; release(); initialize(); resize(); });
+      resize();
+    })();
+
+    // magnetic UI behavior on "Let's Talk" and "Send message" buttons (preserving exact look)
+    function attachMagnetic(btn, maxPull = 14, halo = 26) {
+      if (!btn) return;
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const pos = [0, 0], vel = [0, 0], target = [0, 0];
+      let frame = 0, prev = 0;
+
+      const reset = () => {
+        cancelAnimationFrame(frame);
+        frame = prev = 0;
+        pos.fill(0); vel.fill(0); target.fill(0);
+        btn.style.transform = "";
+        const txt = btn.querySelector(".mag-txt");
+        if (txt) txt.style.transform = "";
+      };
+
+      const tick = now => {
+        frame = 0;
+        if (motion.matches || document.hidden || btn.disabled) { reset(); return; }
+        const dt = prev ? Math.min((now - prev) / 1000, 1 / 30) : 1 / 60;
+        prev = now;
+        const steps = Math.max(1, Math.ceil(dt * 120));
+        const step = dt / steps;
+        for (let i = 0; i < steps; i++) {
+          for (let a = 0; a < 2; a++) {
+            vel[a] += ((target[a] - pos[a]) * 240 - vel[a] * 17) * step;
+            pos[a] += vel[a] * step;
+          }
+        }
+        const settled = pos.every((v, a) => Math.abs(v - target[a]) < 0.02 && Math.abs(vel[a]) < 0.05);
+        if (settled) {
+          pos[0] = target[0]; pos[1] = target[1]; vel.fill(0);
+          if (target[0] === 0 && target[1] === 0) { reset(); return; }
+        }
+        btn.style.transform = `translate3d(${pos[0].toFixed(2)}px, ${pos[1].toFixed(2)}px, 0)`;
+        const txt = btn.querySelector(".mag-txt");
+        if (txt) txt.style.transform = `translate3d(${(pos[0] * 0.35).toFixed(2)}px, ${(pos[1] * 0.35).toFixed(2)}px, 0)`;
+        if (!settled) frame = requestAnimationFrame(tick);
+        else prev = 0;
+      };
+
+      const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+
+      document.addEventListener("pointermove", e => {
+        if (e.pointerType === "touch" || motion.matches || document.hidden || btn.disabled) return;
+        const r = btn.getBoundingClientRect();
+        const left = r.left - pos[0], right = r.right - pos[0];
+        const top = r.top - pos[1], bottom = r.bottom - pos[1];
+        const nearX = e.clientX >= left - halo && e.clientX <= right + halo;
+        const nearY = e.clientY >= top - halo && e.clientY <= bottom + halo;
+        if (nearX && nearY) {
+          const cx = (left + right) / 2, cy = (top + bottom) / 2;
+          const hw = (right - left) / 2 + halo, hh = (bottom - top) / 2 + halo;
+          const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / Math.max(1, hw)));
+          const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / Math.max(1, hh)));
+          target[0] = nx * maxPull;
+          target[1] = ny * maxPull;
+          wake();
+        } else if (target[0] !== 0 || target[1] !== 0) {
+          target[0] = 0; target[1] = 0;
+          wake();
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointerleave", () => { target[0] = 0; target[1] = 0; wake(); });
+      document.addEventListener("visibilitychange", () => { if (document.hidden) reset(); });
+      motion.addEventListener("change", () => { if (motion.matches) reset(); });
+    }
+    attachMagnetic($("#talkBtn"), 14, 26);
+    attachMagnetic($("#fsub"), 10, 20);
+
+    // @ibelick Dock spring physics for contact links
+    (function initContactDock() {
+      const outer = $("#contactDock");
+      if (!outer) return;
+      const panel = outer.querySelector(".dock-panel");
+      const items = [...outer.querySelectorAll(".dock-item")];
+      const icons = items.map(el => el.querySelector(".dock-icon"));
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+
+      const DOCK_HEIGHT = 128;
+      const PANEL_HEIGHT = 64;
+      const BASE_WIDTH = 40;
+      const MAGNIFICATION = 80;
+      const DISTANCE = 150;
+      const MAX_HEIGHT = Math.max(DOCK_HEIGHT, MAGNIFICATION + MAGNIFICATION / 2 + 4);
+      const STIFFNESS = 150 / 0.1;
+      const DAMPING = 12 / 0.1;
+
+      let mouseX = Infinity;
+      let hovered = 0;
+      let hPos = PANEL_HEIGHT, hVel = 0;
+      const wPos = items.map(() => BASE_WIDTH);
+      const wVel = items.map(() => 0);
+      let frame = 0, prev = 0;
+
+      const tick = now => {
+        frame = 0;
+        if (motion.matches || document.hidden) {
+          hPos = PANEL_HEIGHT; hVel = 0;
+          outer.style.height = PANEL_HEIGHT + "px";
+          items.forEach((el, i) => {
+            wPos[i] = BASE_WIDTH; wVel[i] = 0;
+            el.style.width = BASE_WIDTH + "px";
+            icons[i].style.width = (BASE_WIDTH / 2) + "px";
+            icons[i].style.height = (BASE_WIDTH / 2) + "px";
+          });
+          prev = 0;
+          return;
+        }
+        const dt = prev ? Math.min((now - prev) / 1000, 1 / 30) : 1 / 60;
+        prev = now;
+        const steps = Math.max(1, Math.ceil(dt * 120));
+        const step = dt / steps;
+
+        const hTarget = hovered ? MAX_HEIGHT : PANEL_HEIGHT;
+        const wTargets = items.map(el => {
+          if (!isFinite(mouseX)) return BASE_WIDTH;
+          const r = el.getBoundingClientRect();
+          const d = mouseX - (r.left + scrollX) - r.width / 2;
+          const t = Math.max(0, 1 - Math.abs(d) / DISTANCE);
+          return BASE_WIDTH + (MAGNIFICATION - BASE_WIDTH) * t;
+        });
+
+        for (let s = 0; s < steps; s++) {
+          hVel += ((hTarget - hPos) * STIFFNESS - hVel * DAMPING) * step;
+          hPos += hVel * step;
+          for (let i = 0; i < items.length; i++) {
+            wVel[i] += ((wTargets[i] - wPos[i]) * STIFFNESS - wVel[i] * DAMPING) * step;
+            wPos[i] += wVel[i] * step;
+          }
+        }
+
+        outer.style.height = hPos.toFixed(2) + "px";
+        let settled = Math.abs(hTarget - hPos) < 0.05 && Math.abs(hVel) < 0.1;
+        items.forEach((el, i) => {
+          const w = wPos[i];
+          el.style.width = w.toFixed(2) + "px";
+          const iw = (w / 2).toFixed(2) + "px";
+          icons[i].style.width = iw;
+          icons[i].style.height = iw;
+          if (Math.abs(wTargets[i] - w) >= 0.05 || Math.abs(wVel[i]) >= 0.1) settled = false;
+        });
+
+        if (!settled) frame = requestAnimationFrame(tick);
+        else prev = 0;
+      };
+
+      const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+
+      panel.addEventListener("mousemove", e => {
+        if (motion.matches) return;
+        hovered = 1;
+        mouseX = e.pageX;
+        wake();
+      });
+      panel.addEventListener("mouseleave", () => {
+        hovered = 0;
+        mouseX = Infinity;
+        wake();
+      });
+      items.forEach(el => {
+        const show = () => el.setAttribute("data-vis", "true");
+        const hide = () => el.removeAttribute("data-vis");
+        el.addEventListener("mouseenter", show);
+        el.addEventListener("mouseleave", hide);
+        el.addEventListener("focus", show);
+        el.addEventListener("blur", hide);
+      });
+      motion.addEventListener("change", wake);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) wake(); });
+    })();
+
     // contact
     const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("s"); setTimeout(() => t.classList.remove("s"), 2400) };
     $("#copy").onclick = () => { try { navigator.clipboard.writeText("nihmathh03@gmail.com").then(() => toast("Opening Gmail · Email copied ✓"), () => toast("Opening Gmail…")) } catch (e) { toast("Opening Gmail…") } };
+    $("#locBtn").onclick = () => { try { navigator.clipboard.writeText("Ramanathapuram, Tamil Nadu, India").then(() => toast("Location copied · Ramanathapuram, TN ✓"), () => toast("Ramanathapuram, Tamil Nadu, India")) } catch (e) { toast("Ramanathapuram, Tamil Nadu, India") } };
     const form = $("#form"), fBtn = $("#fsub");
     form.onsubmit = async e => {
       e.preventDefault();
       const name = $("#fn").value.trim(), email = $("#fe").value.trim(), subject = $("#fs").value.trim() || `Portfolio enquiry from ${name}`, message = $("#fm").value.trim();
-      const origBtnText = fBtn.innerHTML;
+      const fTxt = fBtn.querySelector(".mag-txt") || fBtn;
+      const origBtnText = fTxt.textContent;
       fBtn.disabled = true;
-      fBtn.textContent = "Sending…";
+      fTxt.textContent = "Sending…";
       toast("Sending message…");
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
@@ -1842,7 +2640,7 @@
         location.href = `mailto:nihmathh03@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
       } finally {
         fBtn.disabled = false;
-        fBtn.innerHTML = origBtnText;
+        fTxt.textContent = origBtnText;
       }
     };
   </script>
